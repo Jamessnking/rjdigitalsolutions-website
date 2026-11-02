@@ -3,42 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
 <title>TK — Monzo Auth</title>
 <style>
   body { font-family: -apple-system, sans-serif; background: #1a1a1a; color: #fff; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
-  .card { background: #2a2a2a; border-radius: 12px; padding: 32px; max-width: 480px; width: 90%; text-align: center; }
-  h1 { font-size: 1.4rem; margin-bottom: 8px; }
+  .card { background: #2a2a2a; border-radius: 12px; padding: 28px; max-width: 520px; width: 92%; text-align: center; }
+  h1 { font-size: 1.3rem; margin-bottom: 8px; }
   p { color: #aaa; }
-  .ok { color: #00e5a0; font-size: 3rem; }
+  .ok { color: #00e5a0; font-size: 2.4rem; }
+  textarea { width: 100%; box-sizing: border-box; height: 130px; background: #111; color: #00e5a0; border: 1px solid #444; border-radius: 8px; padding: 10px; font-size: 13px; word-break: break-all; }
+  button { background: #00e5a0; color: #000; border: 0; border-radius: 8px; padding: 14px 22px; font-size: 1.05rem; font-weight: 600; margin-top: 12px; width: 100%; }
 </style>
 </head>
 <body>
 <div class="card">
   <div class="ok" id="icon">⏳</div>
-  <h1 id="title">Connecting to TK...</h1>
-  <p id="msg">Forwarding your Monzo auth code. Please wait.</p>
+  <h1 id="title">Reading your Monzo code…</h1>
+  <p id="msg">Please wait.</p>
+  <textarea id="code" readonly style="display:none"></textarea>
+  <button id="copy" style="display:none">Copy code</button>
 </div>
 <script>
-  const params = new URLSearchParams(window.location.search);
-  const code = params.get("code");
-  const WEBHOOK = "https://webhook.site/a26ffd79-c044-428c-bc4c-43df563dea66";
-
+  // This page does NOT send the code anywhere. It only shows it so you can copy it and paste it to TK.
+  const code = new URLSearchParams(window.location.search).get("code");
+  const $ = (id) => document.getElementById(id);
   if (code) {
-    fetch(WEBHOOK + "?code=" + encodeURIComponent(code), { mode: "no-cors" })
-      .then(() => {
-        document.getElementById("icon").textContent = "✅";
-        document.getElementById("title").textContent = "Connected!";
-        document.getElementById("msg").textContent = "TK has received the auth code. You can close this page.";
-      })
-      .catch(() => {
-        document.getElementById("icon").textContent = "✅";
-        document.getElementById("title").textContent = "Done — close this page.";
-        document.getElementById("msg").textContent = "Auth code forwarded to TK.";
-      });
+    $("icon").textContent = "✅";
+    $("title").textContent = "Copy this code and paste it to TK now";
+    $("msg").textContent = "It expires within about a minute and only works once. Tap Copy, then paste it in WhatsApp.";
+    const box = $("code");
+    box.value = code; box.style.display = "block";
+    const btn = $("copy"); btn.style.display = "block";
+    btn.onclick = async () => {
+      try { await navigator.clipboard.writeText(code); btn.textContent = "Copied. Paste it to TK now"; }
+      catch (e) { box.select(); document.execCommand("copy"); btn.textContent = "Copied. Paste it to TK now"; }
+    };
   } else {
-    document.getElementById("icon").textContent = "❌";
-    document.getElementById("title").textContent = "No code found";
-    document.getElementById("msg").textContent = "Try the auth link again.";
+    $("icon").textContent = "❌";
+    $("title").textContent = "No code found";
+    $("msg").textContent = "Try the auth link again.";
   }
 </script>
 </body>
