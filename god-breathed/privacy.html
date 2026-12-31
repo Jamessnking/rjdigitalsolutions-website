@@ -14,40 +14,51 @@
     .brand { font-size: 0.9rem; color: #6c3fc5; font-weight: 600; margin-bottom: 4px; }
     .meta { color: #666; font-size: 0.9rem; margin-bottom: 2rem; }
     a { color: #6c3fc5; }
+    ul { padding-left: 1.2rem; }
     footer { margin-top: 3rem; font-size: 0.8rem; color: #999; border-top: 1px solid #eee; padding-top: 12px; }
   </style>
 </head>
 <body>
   <div class="brand">RJ Digital Solutions Ltd</div>
   <h1>God-Breathed — Privacy Policy</h1>
-  <div class="meta">Effective date: 31 December 2026</div>
+  <div class="meta">Last updated: 31 December 2026</div>
   <p>This page has moved to <a href="https://rjdigitalsolutions.co.uk/god-breathed/privacy/">https://rjdigitalsolutions.co.uk/god-breathed/privacy/</a>.</p>
 
-  <p>God-Breathed (Google Play title &ldquo;God-Breathed: Bible &amp; Maps&rdquo;, package name <code>uk.co.rjdigitalsolutions.godbreathed</code>) is an Android app for reading the Bible and using maps. It is published by RJ Digital Solutions Ltd, 17 Carnmoney Road, Glengormley, Newtownabbey, BT36 6HL, United Kingdom (&ldquo;we&rdquo;, &ldquo;us&rdquo;). This policy explains how the app handles information.</p>
+  <p>God-Breathed (Google Play title &ldquo;God-Breathed: Bible &amp; Maps&rdquo;, package name <code>uk.co.rjdigitalsolutions.godbreathed</code>) is an Android app for reading the Bible and using maps. It is published by RJ Digital Solutions Ltd, 17 Carnmoney Road, Glengormley, Newtownabbey, BT36 6HL, United Kingdom (&ldquo;we&rdquo;, &ldquo;us&rdquo;). RJ Digital Solutions Ltd is the controller for this app. This policy explains how the app handles information.</p>
 
-  <h2>1. No personal data collected or shared</h2>
-  <p>The app collects no personal data and shares none with anyone. There are no accounts, no advertising, no analytics, no crash reporting, no tracking and no in-app purchases.</p>
+  <h2>1. What the app does not collect</h2>
+  <p>The app has no account, and collects no name, email, contacts, location, photos, microphone, device identifiers, analytics or ads. There are no in-app purchases and no crash reporting. Notes and saved verses stay on the device.</p>
 
-  <h2>2. Offline use and no network connections</h2>
-  <p>The Play version of the app makes no network connections. Bible text (the Berean Standard Bible, which is in the public domain), maps and other data are bundled with the app and used offline.</p>
+  <h2>2. Network use</h2>
+  <p>The BSB (default) translation, maps and feed content work fully offline.</p>
+  <p>Choosing ESV, NIV, NLT or The Message loads chapters over the internet (HTTPS) through a small RJ Digital Solutions server hosted on Cloudflare Workers. Each request contains only the book and chapter. That server, Cloudflare and, behind them, the publishers&rsquo; services (Crossway&rsquo;s ESV API, API.Bible) process the request, and can see the device&rsquo;s IP address as part of normal internet traffic. We don&rsquo;t store or log these requests, or use them for analytics or advertising.</p>
+  <p>ESV chapters may be cached on the device, up to 500 verses, as Crossway&rsquo;s terms allow. NIV, NLT and The Message text is kept in memory only for the session.</p>
 
   <h2>3. Information stored on your device</h2>
-  <p>Reading progress, bookmarks, reading-plan streak and settings are stored only on your device. Android backup is turned off for this app. Uninstalling the app deletes this information.</p>
+  <p>Reading progress, bookmarks, reading-plan streak, notes, saved verses and settings are stored only on your device. Android backup is turned off for this app. Uninstalling the app deletes this information.</p>
 
   <h2>4. Sharing a verse image</h2>
   <p>If you choose to share a verse image, the app uses Android&rsquo;s share sheet so you can send it to another app. Sharing happens only when you choose it. The app does not receive anything back.</p>
 
   <h2>5. Permissions</h2>
-  <p>The app requests no Android permissions.</p>
+  <p>The app uses the INTERNET permission only for these text requests.</p>
 
-  <h2>6. Children</h2>
+  <h2>6. Third-party services</h2>
+  <p>When you choose ESV, NIV, NLT or The Message, these services may process the chapter request:</p>
+  <ul>
+    <li>Cloudflare: <a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></li>
+    <li>Crossway/ESV: <a href="https://www.esv.org/about/policy/">https://www.esv.org/about/policy/</a></li>
+    <li>API.Bible: <a href="https://www.americanbible.org/privacy-notice/">https://www.americanbible.org/privacy-notice/</a></li>
+  </ul>
+
+  <h2>7. Children</h2>
   <p>The app is not directed at children under 13.</p>
 
-  <h2>7. Changes to this policy</h2>
-  <p>If we change this policy, we will post the updated version on this page and update the effective date at the top.</p>
+  <h2>8. Changes to this policy</h2>
+  <p>If we change this policy, we will post the updated version on this page and update the Last updated date at the top.</p>
 
-  <h2>8. Contact and your UK GDPR rights</h2>
-  <p>For questions about this policy, or to exercise your rights under UK GDPR, contact us using the details below. Because the app collects no personal data and we hold none from the app, we normally have nothing to provide or delete. You can still contact us, and you can complain to the Information Commissioner&rsquo;s Office (ICO) if you wish.</p>
+  <h2>9. Contact and your UK GDPR rights</h2>
+  <p>For questions about this policy, or to exercise your rights under UK GDPR, contact us using the details below. We do not store or log chapter requests. You can still contact us, and you can complain to the Information Commissioner&rsquo;s Office (ICO) if you wish.</p>
   <p>
     RJ Digital Solutions Ltd<br>
     17 Carnmoney Road<br>
